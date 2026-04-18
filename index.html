@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dissent Advisory</title>
+<meta name="description" content="Advisory and execution support for founders navigating growth, capital, and complexity.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505;
+  --layer:#0d0d0d;
+  --gold:#d6b25e;
+  --gold-dim:rgba(214,178,94,0.15);
+  --text:#f2f2f2;
+  --muted:#888;
+  --border:rgba(255,255,255,0.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+/* GRAIN */
+body::before{
+  content:"";position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  opacity:0.025;pointer-events:none;z-index:0;
+}
+/* GLOW */
+.glow-orb{
+  position:fixed;width:700px;height:700px;
+  background:radial-gradient(circle,rgba(214,178,94,0.06),transparent 65%);
+  top:10%;left:50%;transform:translateX(-50%);
+  pointer-events:none;z-index:0;
+}
+/* CONTAINER */
+.c{width:88%;max-width:1080px;margin:auto;position:relative;z-index:1}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:22px 0;
+  border-bottom:1px solid transparent;
+  transition:all .4s ease;
+}
+nav.scrolled{
+  background:rgba(5,5,5,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  font-size:15px;font-weight:500;letter-spacing:0.06em;
+  text-transform:uppercase;color:var(--gold);text-decoration:none;
+}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  color:var(--muted);font-size:13px;text-decoration:none;
+  letter-spacing:0.04em;transition:color .25s;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  font-size:13px;padding:9px 20px;
+  border:1px solid rgba(214,178,94,0.4);color:var(--gold);
+  text-decoration:none;letter-spacing:0.04em;
+  transition:all .3s;
+}
+.nav-cta:hover{background:var(--gold);color:#000}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:1px;background:var(--text);transition:all .3s}
+.mobile-menu{
+  display:none;flex-direction:column;gap:0;
+  background:rgba(10,10,10,0.97);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  padding:16px 24px;color:var(--muted);font-size:14px;
+  text-decoration:none;border-bottom:1px solid var(--border);
+  transition:color .2s;
+}
+.mobile-menu a:hover{color:var(--text)}
+
+/* HERO */
+.hero{padding:190px 0 130px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(214,178,94,0.3);
+  padding:6px 14px;margin-bottom:36px;
+  opacity:0;animation:rise 1s .1s forwards;
+}
+.hero-tag::before{
+  content:"";width:5px;height:5px;border-radius:50%;
+  background:var(--gold);animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+h1{
+  font-size:clamp(40px,5.5vw,68px);
+  font-weight:500;letter-spacing:-1.5px;line-height:1.1;
+  opacity:0;animation:rise 1s .2s forwards;
+}
+h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{
+  margin-top:24px;color:var(--muted);
+  max-width:480px;font-size:16px;line-height:1.7;
+  font-weight:300;
+  opacity:0;animation:rise 1s .35s forwards;
+}
+.hero-actions{
+  margin-top:40px;display:flex;gap:14px;flex-wrap:wrap;
+  opacity:0;animation:rise 1s .5s forwards;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 26px;font-size:13px;letter-spacing:0.05em;
+  text-decoration:none;transition:all .3s;font-family:inherit;
+  cursor:pointer;
+}
+.btn-primary{
+  background:var(--gold);color:#000;border:1px solid var(--gold);font-weight:500;
+}
+.btn-primary:hover{background:transparent;color:var(--gold)}
+.btn-outline{
+  border:1px solid rgba(214,178,94,0.4);color:var(--gold);background:transparent;
+}
+.btn-outline:hover{background:var(--gold-dim)}
+.btn svg{width:14px;height:14px;flex-shrink:0}
+.hero-line{
+  margin-top:80px;
+  border-top:1px solid var(--border);padding-top:40px;
+  display:flex;gap:50px;flex-wrap:wrap;
+  opacity:0;animation:rise 1s .65s forwards;
+}
+.hero-stat .num{font-size:28px;font-weight:500;color:var(--gold)}
+.hero-stat .label{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:0.04em}
+
+/* SECTION */
+section{padding:120px 0}
+.section-tag{
+  font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;
+}
+h2{
+  font-size:clamp(28px,3.5vw,44px);font-weight:500;letter-spacing:-0.8px;
+  line-height:1.15;
+}
+.section-intro{color:var(--muted);max-width:500px;margin-top:14px;line-height:1.7;font-weight:300}
+
+/* SERVICES */
+.services-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:2px;
+  margin-top:60px;border:1px solid var(--border);
+}
+.service-card{
+  padding:40px;background:var(--layer);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  transition:background .35s;position:relative;overflow:hidden;
+}
+.service-card::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.2,.6,.2,1);
+}
+.service-card:hover{background:rgba(255,255,255,0.03)}
+.service-card:hover::after{transform:scaleX(1)}
+.service-num{
+  font-size:11px;letter-spacing:0.12em;color:var(--muted);
+  margin-bottom:24px;
+}
+.service-card h3{font-size:20px;font-weight:500;margin-bottom:12px}
+.service-card p{color:var(--muted);font-size:14px;line-height:1.7;font-weight:300}
+
+/* WHERE WE ENGAGE */
+.engage-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  margin-top:60px;border:1px solid var(--border);
+}
+.engage-item{
+  padding:32px 36px;border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  font-size:15px;color:var(--muted);font-weight:300;
+  display:flex;align-items:center;gap:14px;
+  transition:color .3s;
+}
+.engage-item:hover{color:var(--text)}
+.engage-item::before{
+  content:"";width:4px;height:4px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;
+}
+
+/* FOUNDERS */
+.founders-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+.founders-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  margin-top:60px;
+}
+.founder-card{
+  padding:44px;background:var(--layer);
+  border:1px solid var(--border);
+  transition:border-color .35s;
+}
+.founder-card:hover{border-color:rgba(214,178,94,0.3)}
+.founder-initial{
+  width:44px;height:44px;background:var(--gold-dim);
+  border:1px solid rgba(214,178,94,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:500;color:var(--gold);
+  margin-bottom:28px;
+}
+.founder-card h3{font-size:19px;font-weight:500;margin-bottom:8px}
+.founder-role{font-size:12px;letter-spacing:0.08em;color:var(--gold);margin-bottom:16px;text-transform:uppercase}
+.founder-card p{color:var(--muted);font-size:14px;line-height:1.75;font-weight:300}
+
+/* CONTACT */
+#contact{background:var(--layer);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-info h2{margin-bottom:16px}
+.contact-info p{color:var(--muted);font-size:15px;line-height:1.7;font-weight:300;margin-bottom:32px}
+.contact-detail{
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  font-size:14px;color:var(--muted);text-decoration:none;
+  transition:color .25s;
+}
+.contact-detail:hover{color:var(--text)}
+.contact-detail svg{width:16px;height:16px;flex-shrink:0;color:var(--gold)}
+.form-group{margin-bottom:16px}
+.form-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
+input[type=text],input[type=email],select,textarea{
+  width:100%;padding:13px 16px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  color:var(--text);font-family:inherit;font-size:14px;
+  transition:border-color .25s;outline:none;
+  appearance:none;
+}
+input:focus,select:focus,textarea:focus{border-color:rgba(214,178,94,0.5)}
+input::placeholder,textarea::placeholder{color:#444}
+select option{background:#111;color:var(--text)}
+textarea{resize:vertical;min-height:110px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.success-msg{
+  display:none;padding:20px;border:1px solid rgba(214,178,94,0.3);
+  color:var(--gold);font-size:14px;text-align:center;margin-top:16px;
+}
+
+/* FOOTER */
+footer{
+  padding:40px 0;border-top:1px solid var(--border);
+}
+.footer-inner{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+}
+.footer-copy{font-size:12px;color:#444;letter-spacing:0.04em}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:12px;color:#444;text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--muted)}
+
+/* REVEAL ANIM */
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}
+.reveal-d2{transition-delay:.2s}
+.reveal-d3{transition-delay:.3s}
+.reveal-d4{transition-delay:.4s}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .services-grid,.engage-grid,.founders-grid,.contact-layout{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-line{gap:30px}
+  .founders-header{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="glow-orb"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="c nav-inner">
+    <a href="#" class="logo">Dissent Advisory</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#engage">Approach</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn nav-cta">Get in Touch</a>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#engage" onclick="toggleMenu()">Approach</a>
+    <a href="#team" onclick="toggleMenu()">Team</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero c">
+  <div class="hero-tag">Financial Advisory · India</div>
+  <h1>Clarity in Finance.<br><em>Speed</em> in Execution.</h1>
+  <p class="hero-sub">Advisory and execution support for founders navigating growth, capital, and complexity.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn btn-primary">
+      Get in Touch
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="https://wa.me/918431296057?text=Hi%20Dissent%20Advisory,%20I%20want%20to%20know%20more" target="_blank" class="btn btn-outline">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.546 4.103 1.505 5.831L.057 23.667a.5.5 0 00.624.624l5.836-1.448A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.899 0-3.682-.524-5.207-1.437l-.374-.218-3.871.96.977-3.872-.237-.389A9.959 9.959 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+  <div class="hero-line">
+    <div class="hero-stat"><div class="num">50+</div><div class="label">Founders Advised</div></div>
+    <div class="hero-stat"><div class="num">₹200Cr+</div><div class="label">Capital Supported</div></div>
+    <div class="hero-stat"><div class="num">4</div><div class="label">Core Verticals</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="c" style="padding:120px 0">
+  <div class="reveal">
+    <div class="section-tag">What We Do</div>
+    <h2>Built for Founders<br>at Every Inflection Point</h2>
+    <p class="section-intro">We combine institutional expertise with founder-first thinking to help you make better decisions, faster.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-d1">
+      <div class="service-num">01</div>
+      <h3>Startup Advisory</h3>
+      <p>Strategic financial guidance from day zero — structuring, cap tables, investor readiness, and early-stage decision support.</p>
+    </div>
+    <div class="service-card reveal reveal-d2">
+      <div class="service-num">02</div>
+      <h3>Fractional CFO</h3>
+      <p>Senior CFO capabilities on demand — financial planning, board reporting, fundraise preparation, and growth modelling.</p>
+    </div>
+    <div class="service-card reveal reveal-d3">
+      <div class="service-num">03</div>
+      <h3>Compliance</h3>
+      <p>End-to-end regulatory and statutory compliance, so you stay ahead of obligations and focused on building.</p>
+    </div>
+    <div class="service-card reveal reveal-d4">
+      <div class="service-num">04</div>
+      <h3>Process Automation</h3>
+      <p>Finance and operations workflows rebuilt for scale — reducing manual overhead and building institutional muscle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGE -->
+<section id="engage" style="padding:120px 0;border-top:1px solid var(--border)">
+  <div class="c">
+    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;flex-wrap:wrap">
+      <div>
+        <div class="section-tag">Where We Engage</div>
+        <h2>From First Round<br>to Full Scale</h2>
+      </div>
+      <p class="section-intro">We step in where financial complexity is highest — and where the cost of a wrong decision is greatest.</p>
+    </div>
+    <div class="engage-grid reveal" style="margin-top:60px">
+      <div class="engage-item">Early-stage structuring and clarity</div>
+      <div class="engage-item">Growth-stage capital planning</div>
+      <div class="engage-item">Transactions and due diligence</div>
+      <div class="engage-item">Post-funding finance systems</div>
+      <div class="engage-item">Regulatory compliance setup</div>
+      <div class="engage-item">Investor reporting frameworks</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="c" style="padding:120px 0">
+  <div class="founders-header reveal">
+    <div>
+      <div class="section-tag">The Team</div>
+      <h2>Led by Practitioners,<br>Not Advisors</h2>
+    </div>
+  </div>
+  <div class="founders-grid">
+    <div class="founder-card reveal reveal-d1">
+      <div class="founder-initial">A</div>
+      <h3>Anbuselvan A S</h3>
+      <div class="founder-role">Co-Founder</div>
+      <p>Advises founders on capital, transactions, and financial strategy with deep institutional experience across growth-stage companies and complex deal structures.</p>
+    </div>
+    <div class="founder-card reveal reveal-d2">
+      <div class="founder-initial">D</div>
+      <h3>Devangshu Anchalia</h3>
+      <div class="founder-role">Co-Founder · CA</div>
+      <p>Chartered Accountant combining finance, strategy, and creative thinking to solve complex problems — bringing rigour and clarity to every engagement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="c contact-layout" style="padding:120px 0">
+    <div class="contact-info reveal">
+      <div class="section-tag">Let's Talk</div>
+      <h2>Start the Conversation</h2>
+      <p>Whether you're raising capital, navigating compliance, or building your finance function — we're here to help.</p>
+      <a href="mailto:hello@dissentadvisory.com" class="contact-detail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        hello@dissentadvisory.com
+      </a>
+      <a href="https://wa.me/918431296057" target="_blank" class="contact-detail">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.115.546 4.103 1.505 5.831L.057 23.667a.5.5 0 00.624.624l5.836-1.448A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.899 0-3.682-.524-5.207-1.437l-.374-.218-3.871.96.977-3.872-.237-.389A9.959 9.959 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        +91 84312 96057
+      </a>
+    </div>
+    <div class="reveal reveal-d2">
+      <form name="lead-form" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleSubmit(event)">
+        <input type="hidden" name="form-name" value="lead-form">
+        <p style="display:none"><input name="bot-field"></p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company</label>
+            <input type="text" name="company" placeholder="Company name" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" placeholder="you@company.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">What are you looking for?</label>
+          <select name="service">
+            <option value="" disabled selected>Select a service</option>
+            <option>Startup Advisory</option>
+            <option>Fractional CFO</option>
+            <option>Compliance</option>
+            <option>Process Automation</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message <span style="color:#444">(optional)</span></label>
+          <textarea name="message" placeholder="Tell us a little about your situation…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;border:none;font-size:14px">
+          Send Message
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div class="success-msg" id="successMsg">
+          ✓ Message sent. We'll be in touch shortly.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="c footer-inner">
+    <div class="footer-copy">© 2025 Dissent Advisory. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#team">Team</a>
+      <a href="https://wa.me/918431296057" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>40);
+});
+
+// MOBILE MENU
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// SCROLL REVEAL
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('active');
+  });
+},{threshold:0.1});
+reveals.forEach(el=>obs.observe(el));
+
+// FORM SUBMIT (Netlify handles POST; this handles UX)
+function handleSubmit(e){
+  const form=e.target;
+  const btn=form.querySelector('button[type=submit]');
+  btn.textContent='Sending…';btn.disabled=true;
+  // Let Netlify handle actual submission via fetch for SPA
+  e.preventDefault();
+  const data=new FormData(form);
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams(data).toString()})
+    .then(()=>{
+      document.getElementById('successMsg').style.display='block';
+      form.reset();btn.textContent='Send Message';btn.disabled=false;
+    })
+    .catch(()=>{btn.textContent='Send Message';btn.disabled=false;});
+}
+</script>
+</body>
+</html>
